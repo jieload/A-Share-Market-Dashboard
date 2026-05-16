@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>详情页面 - A股实时看板</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/detail.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                        <span class="logo-icon">📈</span>
+                        <span class="logo-text">A股实时看板</span>
+                    </a>
+                </div>
+                <nav class="page-nav">
+                    <a href="index.html" class="nav-btn">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">大盘总览</span>
+                    </a>
+                    <a href="etf-detail.html" class="nav-btn">
+                        <span class="nav-icon">💼</span>
+                        <span class="nav-text">ETF基金分析</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="update-time">
+                    <span class="time-label">最后更新：</span>
+                    <span class="time-value" id="lastUpdateTime">--:--:--</span>
+                </div>
+                <button class="refresh-btn" id="refreshBtn" title="手动刷新">
+                    <span class="refresh-icon">🔄</span>
+                    <span>刷新</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content" id="mainContent">
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <span class="data-source">数据来源：腾讯财经 · 同花顺 · 天天基金 · 新浪财经</span>
+                <span class="disclaimer">数据仅供参考，不构成投资建议</span>
+            </div>
+        </footer>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <span class="loading-text">数据加载中...</span>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/dataService.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/detail.js"></script>
+</body>
+</html>

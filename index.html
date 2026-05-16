@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A股市场实时数据看板</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">📈</span>
+                    <span class="logo-text">A股实时看板</span>
+                </div>
+                <div class="market-status">
+                    <span class="status-indicator" id="marketStatus"></span>
+                    <span class="status-text" id="marketStatusText">数据加载中</span>
+                </div>
+                <nav class="page-nav">
+                    <a href="index.html" class="nav-btn active">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">大盘总览</span>
+                    </a>
+                    <a href="etf-detail.html" class="nav-btn">
+                        <span class="nav-icon">💼</span>
+                        <span class="nav-text">ETF基金分析</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="update-time">
+                    <span class="time-label">最后更新：</span>
+                    <span class="time-value" id="lastUpdateTime">--:--:--</span>
+                </div>
+                <button class="refresh-btn" id="refreshBtn" title="手动刷新">
+                    <span class="refresh-icon">🔄</span>
+                    <span>刷新</span>
+                </button>
+                <div class="settings-panel">
+                    <label class="auto-refresh">
+                        <input type="checkbox" id="autoRefreshCheck" checked>
+                        <span>自动刷新</span>
+                    </label>
+                    <select id="refreshInterval" class="interval-select">
+                        <option value="10">10秒</option>
+                        <option value="15" selected>15秒</option>
+                        <option value="30">30秒</option>
+                        <option value="60">60秒</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="section index-section">
+                <div class="section-header">
+                    <h2 class="section-title">大盘指数</h2>
+                    <div class="section-tabs">
+                        <button class="tab-btn active" data-type="index">主要指数</button>
+                        <button class="tab-btn" data-type="hs300">沪深300</button>
+                        <button class="tab-btn" data-type="csi500">中证500</button>
+                    </div>
+                </div>
+                <div class="index-grid" id="indexGrid">
+                </div>
+            </section>
+
+            <section class="section sector-section">
+                <div class="section-header">
+                    <h2 class="section-title">板块动态</h2>
+                    <div class="section-tabs">
+                        <button class="tab-btn active" data-type="industry">行业板块</button>
+                        <button class="tab-btn" data-type="concept">概念板块</button>
+                        <button class="tab-btn" data-type="hot">热点题材</button>
+                    </div>
+                </div>
+                <div class="sector-content">
+                    <div class="sector-ranking" id="sectorRanking">
+                        <div class="ranking-header">
+                            <span class="rank-col">排名</span>
+                            <span class="name-col">板块名称</span>
+                            <span class="change-col">涨跌幅</span>
+                            <span class="volume-col">成交量</span>
+                            <span class="lead-col">领涨股</span>
+                        </div>
+                        <div class="ranking-list" id="sectorList">
+                        </div>
+                    </div>
+                    <div class="money-flow" id="moneyFlow">
+                        <h3 class="subsection-title">资金流向</h3>
+                        <div class="flow-content" id="flowContent">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section top-section">
+                <div class="top-cards">
+                    <div class="top-card gainers-card">
+                        <div class="card-header">
+                            <h3 class="card-title">📈 涨幅榜 TOP 10</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="stock-list" id="topGainers">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="top-card losers-card">
+                        <div class="card-header">
+                            <h3 class="card-title">📉 跌幅榜 TOP 10</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="stock-list" id="topLosers">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="top-card limit-card">
+                        <div class="card-header">
+                            <h3 class="card-title">🚀 涨停板</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="market-mood">
+                                <div class="mood-item">
+                                    <span class="mood-value up" id="limitUpCount">--</span>
+                                    <span class="mood-label">涨停数</span>
+                                </div>
+                                <div class="mood-item">
+                                    <span class="mood-value down" id="limitDownCount">--</span>
+                                    <span class="mood-label">跌停数</span>
+                                </div>
+                                <div class="mood-item">
+                                    <span class="mood-value" id="upDownRatio">--</span>
+                                    <span class="mood-label">涨跌停比</span>
+                                </div>
+                            </div>
+                            <div class="stock-list" id="limitUpList">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section fund-section">
+                <div class="section-header">
+                    <h2 class="section-title">基金详情</h2>
+                    <div class="section-tabs">
+                        <button class="tab-btn active" data-type="etf">ETF基金</button>
+                        <button class="tab-btn" data-type="lof">LOF基金</button>
+                        <button class="tab-btn" data-type="active">主动基金</button>
+                    </div>
+                </div>
+                <div class="fund-content">
+                    <div class="fund-filter">
+                        <input type="text" id="fundSearch" placeholder="搜索基金代码或名称..." class="search-input">
+                        <select id="fundTypeFilter" class="type-filter">
+                            <option value="">全部类型</option>
+                            <option value="index">指数型</option>
+                            <option value="stock">股票型</option>
+                            <option value="bond">债券型</option>
+                            <option value="money">货币型</option>
+                        </select>
+                    </div>
+                    <div class="fund-table-wrapper">
+                        <table class="fund-table">
+                            <thead>
+                                <tr>
+                                    <th>基金代码</th>
+                                    <th>基金名称</th>
+                                    <th>类型</th>
+                                    <th>实时估值</th>
+                                    <th>单位净值</th>
+                                    <th>累计净值</th>
+                                    <th>涨跌幅</th>
+                                    <th>溢价率</th>
+                                    <th>成交量(万)</th>
+                                    <th>成交额(万)</th>
+                                    <th>基金规模(亿)</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fundTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section sentiment-section">
+                <div class="section-header">
+                    <h2 class="section-title">市场情绪</h2>
+                </div>
+                <div class="sentiment-grid" id="sentimentGrid">
+                    <div class="sentiment-card">
+                        <div class="sentiment-icon">💹</div>
+                        <div class="sentiment-info">
+                            <span class="sentiment-value" id="totalAmount">--</span>
+                            <span class="sentiment-label">两市成交额</span>
+                        </div>
+                    </div>
+                    <div class="sentiment-card">
+                        <div class="sentiment-icon">📊</div>
+                        <div class="sentiment-info">
+                            <span class="sentiment-value" id="marketHeat">--</span>
+                            <span class="sentiment-label">市场温度</span>
+                        </div>
+                    </div>
+                    <div class="sentiment-card">
+                        <div class="sentiment-icon">💰</div>
+                        <div class="sentiment-info">
+                            <span class="sentiment-value" id="marginBalance">--</span>
+                            <span class="sentiment-label">融资融券余额</span>
+                        </div>
+                    </div>
+                    <div class="sentiment-card">
+                        <div class="sentiment-icon">🔄</div>
+                        <div class="sentiment-info">
+                            <span class="sentiment-value" id="turnoverRate">--</span>
+                            <span class="sentiment-label">市场换手率</span>
+                        </div>
+                    </div>
+                    <div class="sentiment-card">
+                        <div class="sentiment-icon">📈</div>
+                        <div class="sentiment-info">
+                            <span class="sentiment-value" id="advanceDecline">--</span>
+                            <span class="sentiment-label">上涨下跌比</span>
+                        </div>
+                    </div>
+                    <div class="sentiment-card">
+                        <div class="sentiment-icon">🎯</div>
+                        <div class="sentiment-info">
+                            <span class="sentiment-value" id="fearGreedIndex">--</span>
+                            <span class="sentiment-label">恐慌贪婪指数</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section news-section">
+                <div class="section-header">
+                    <h2 class="section-title">市场快讯</h2>
+                    <button class="more-btn">更多 ›</button>
+                </div>
+                <div class="news-list" id="newsList">
+                    <div class="news-item">
+                        <span class="news-time">08:30</span>
+                        <span class="news-content">沪指低开0.3%，银行板块集体走弱</span>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-time">09:15</span>
+                        <span class="news-content">央行开展100亿元逆回购操作</span>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-time">09:30</span>
+                        <span class="news-content">A股三大指数集体低开，沪指跌0.32%</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <span class="data-source">数据来源：腾讯财经 · 同花顺 · akshare</span>
+                <span class="disclaimer">数据仅供参考，不构成投资建议</span>
+            </div>
+        </footer>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <span class="loading-text">数据加载中...</span>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/dataService.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
