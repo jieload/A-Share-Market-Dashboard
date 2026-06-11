@@ -1,0 +1,43 @@
+declare class DetailPage {
+    private params;
+    private type;
+    private code;
+    private name;
+    constructor();
+    init(): Promise<void>;
+    private showError;
+    private startClock;
+    private bindTimeRangeEvents;
+    private handleTimeRangeChange;
+    private loadContent;
+    private renderIndexDetail;
+    private loadIndexData;
+    private loadIndexChart;
+    private loadDistributionData;
+    private loadRelatedETF;
+    private loadRelatedNews;
+    private renderSectorDetail;
+    private loadSectorOverview;
+    private loadSectorChart;
+    private loadMoneyFlow;
+    private loadSectorStocks;
+    private loadRelatedFunds;
+    private loadSectorNews;
+    private renderStockDetail;
+    private loadStockQuote;
+    private loadStockChart;
+    private loadKlineChart;
+    private loadFundamentalData;
+    private loadStockFlow;
+    private loadStockNews;
+    private renderNewsDetail;
+    private getNewsData;
+    private renderFundDetail;
+    private loadFundBasicInfo;
+    private loadFundNavChart;
+    private loadFundReturnChart;
+    private loadFundPerformance;
+    private loadFundNews;
+}
+export { DetailPage };
+//# sourceMappingURL=detail.d.ts.map

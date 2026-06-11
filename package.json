@@ -1,0 +1,17 @@
+{
+  "name": "stock-dashboard",
+  "version": "1.0.0",
+  "description": "股票市场数据看板",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "dev": "tsc --watch"
+  },
+  "keywords": ["stock", "dashboard", "finance"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}
